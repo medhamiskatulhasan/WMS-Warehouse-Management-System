@@ -1,0 +1,51 @@
+@baseUrl = https://localhost:7194
+
+### 1. Register (starts session)
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "test@abc.com",
+  "password": "Password123!"
+}
+
+### 2. Login (starts session)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@abc.com",
+  "password": "Password123!"
+}
+
+### 3. Get all items (401 without session, 200 with session)
+GET {{baseUrl}}/api/warehouseitems
+
+### 4. Get item by id
+GET {{baseUrl}}/api/warehouseitems/1
+
+### 5. Create item
+POST {{baseUrl}}/api/warehouseitems
+Content-Type: application/json
+
+{
+  "sku": "SKU-002",
+  "name": "Forklift Battery",
+  "quantity": 2
+}
+
+### 6. Update item
+PUT {{baseUrl}}/api/warehouseitems/1
+Content-Type: application/json
+
+{
+  "sku": "SKU-001",
+  "name": "Pallet Jack Updated",
+  "quantity": 5
+}
+
+### 7. Delete item
+DELETE {{baseUrl}}/api/warehouseitems/2
+
+### 8. Logout (clears session)
+POST {{baseUrl}}/api/auth/logout
